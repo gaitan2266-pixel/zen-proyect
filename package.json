@@ -1,0 +1,49 @@
+{
+  "name": "quasar-project",
+  "version": "0.0.1",
+  "description": "shop latam es un pagina de comercio electronico de compra de bienes de todo tipo",
+  "productName": "Shop latam",
+  "author": "Jhonatan Stiwar Gaitan Pabon <gaitan2266@hotmail.com>",
+  "private": true,
+  "scripts": {
+    "test": "echo \"No test specified\" && exit 0",
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "build:pwa": "quasar build -m pwa"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^1.0.0",
+    "@types/node": "^12.20.21",
+    "@types/underscore": "^1.11.4",
+    "autoprefixer": "^10.4.2",
+    "quasar-app-extension-auto-routing": "0.0.31",
+    "standard": "^17.1.0",
+    "typescript": "^4.5.4"
+  },
+  "dependencies": {
+    "@fawmi/vue-google-maps": "^0.9.72",
+    "@firebase/app": "^0.7.28",
+    "@firebase/auth": "^0.20.5",
+    "@quasar/extras": "^1.0.0",
+    "axios": "^1.6.2",
+    "firebase": "^9.9.0",
+    "firebase-tools": "^13.19.0",
+    "npm-install-global": "^1.0.0",
+    "pinia": "^2.0.11",
+    "quasar": "^2.6.0",
+    "underscore": "^1.13.4",
+    "vue": "^3.0.0",
+    "vue-draggable-next": "^2.1.1",
+    "vue-router": "^4.0.0",
+    "vue3-draggable": "^2.0.9",
+    "vue3-google-map": "^0.13.2"
+  },
+  "eslintConfig": {
+    "extends": "node_modules/standard/eslintrc.json"
+  },
+  "engines": {
+    "node": "^18 || ^16 || ^14.19",
+    "npm": ">= 6.13.4",
+    "yarn": ">= 1.21.1"
+  }
+}
