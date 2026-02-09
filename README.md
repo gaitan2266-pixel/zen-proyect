@@ -1,24 +1,34 @@
-# Quasar App (quasar-project)
+# ZenDrop 🌬️💧
 
-A Quasar Project
+ZenDrop es una aplicación de respiración consciente diseñada para ayudarte a encontrar calma en tu día a día.
 
-## Install the dependencies
+## Características
+- **Recordatorios Inteligentes**: Vibración y sonido personalizables incluso en segundo plano.
+- **Vibración de Gota**: Siente una suave vibración y escucha el sonido de una gota al completar cada ciclo.
+- **Animación Zen**: Pulso visual sincronizado para guiar tu respiración.
+- **Modo Invencible**: Configurada para ignorar optimizaciones de batería y funcionar siempre.
+
+## Instalación y Desarrollo
+
+### Instalar dependencias
 ```bash
-yarn
-# or
 npm install
 ```
 
-### Start the app in development mode (hot-code reloading, error reporting, etc.)
+### Ejecutar en modo desarrollo (Web)
 ```bash
 quasar dev
 ```
 
-
-### Build the app for production
+### Compilar para Producción
 ```bash
 quasar build
 ```
 
-### Customize the configuration
-See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-js).
+### Sincronizar con Android
+```bash
+npx cap sync android
+```
+
+---
+Creado con ❤️ para el bienestar personal.

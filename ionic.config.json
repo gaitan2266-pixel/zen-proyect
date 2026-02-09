@@ -1,0 +1,7 @@
+{
+  "name": "quasar-project",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "custom"
+}

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Sounds Switch</title>
+    <style>
+        body {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .controls-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            min-width: 150px;
+        }
+        .control button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .control .label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .control .status {
+            font-size: 12px;
+            color: #666;
+        }
+        .status-active {
+            color: #28a745;
+        }
+        .status-inactive {
+            color: #dc3545;
+        }
+        .instructions {
+            background-color: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            color: #004085;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .feature-list {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .feature-list li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test: Sounds Switch Button</h1>
+    
+    <div class="instructions">
+        <h3>Functionality Overview:</h3>
+        <p>This simulates the sounds switch button in ZenDrop alongside the notifications button.</p>
+        <p><strong>Both switches work independently but affect each other when appropriate.</strong></p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Control Panel Simulation</h2>
+        
+        <div class="controls-container">
+            <!-- Sounds Control -->
+            <div class="control">
+                <div class="label">Sounds</div>
+                <button id="sounds-btn" style="background: #1976d2;">🔊</button>
+                <div id="sounds-status" class="status status-active">ENABLED</div>
+                <div id="sounds-tooltip" style="font-size: 11px; color: #888; margin-top: 5px;">Disable Sounds</div>
+            </div>
+            
+            <!-- Notifications Control -->
+            <div class="control">
+                <div class="label">Notifications</div>
+                <button id="notifications-btn" style="background: #1976d2;">🔔</button>
+                <div id="notifications-status" class="status status-active">ENABLED</div>
+                <div id="notifications-tooltip" style="font-size: 11px; color: #888; margin-top: 5px;">Disable Notifications</div>
+            </div>
+            
+            <!-- Timer Simulation -->
+            <div class="control">
+                <div class="label">Timer</div>
+                <button id="timer-btn" style="background: #4caf50;">▶️</button>
+                <div id="timer-status" class="status status-active">RUNNING</div>
+                <div style="font-size: 11px; color: #888; margin-top: 5px;">Click to toggle</div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>Interaction Logic:</h3>
+            <ul class="feature-list">
+                <li><strong>Sounds OFF + Timer RUNNING:</strong> No sound played when timer completes</li>
+                <li><strong>Sounds OFF + Notifications ON + Timer RUNNING:</strong> Notifications scheduled without sound</li>
+                <li><strong>Sounds ON → OFF + Timer RUNNING:</strong> Existing notifications reprogrammed without sound</li>
+                <li><strong>Sounds OFF → ON + Timer RUNNING:</strong> Existing notifications reprogrammed with sound</li>
+                <li><strong>Language Change + Timer RUNNING:</strong> Notifications reprogrammed with current sound state</li>
+            </ul>
+        </div>
+        
+        <div>
+            <button onclick="simulateTimerComplete()" style="padding: 10px 20px; margin: 10px 5px;">Simulate Timer Completion</button>
+            <button onclick="simulateLanguageChange()" style="padding: 10px 20px; margin: 10px 5px;">Simulate Language Change</button>
+            <button onclick="testLocalStorage()" style="padding: 10px 20px; margin: 10px 5px;">Test LocalStorage</button>
+        </div>
+        
+        <div id="log" class="code-block" style="max-height: 200px; overflow-y: auto; margin-top: 20px;">
+            <strong>Event Log:</strong><br>
+            <div id="log-content"></div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Implementation Details</h2>
+        
+        <div class="code-block">
+// Storage Keys
+zen_sounds_enabled: 'true' | 'false'  // Default: true
+zen_notifications_enabled: 'true' | 'false'  // Default: true
+
+// useZenTimer parameters
+useZenTimer(notificationsEnabled, soundsEnabled)
+
+// Function: activarVibracion()
+if (soundsEnabled) {
+    const audio = new Audio(ZEN_CONFIG.SOUND_FILE);
+    audio.play();
+}
+
+// Function: scheduleZenNotifications()
+if (soundsEnabled) {
+    notification.sound = ZEN_CONFIG.NOTIFICATION_SOUND;
+}
+        </div>
+        
+        <div class="instructions">
+            <h3>Key Features:</h3>
+            <ul class="feature-list">
+                <li><strong>Independent Controls:</strong> Sounds and notifications can be toggled separately</li>
+                <li><strong>Real-time Updates:</strong> Changes affect running timer immediately</li>
+                <li><strong>Persistent State:</strong> Settings saved between sessions</li>
+                <li><strong>Visual Feedback:</strong> Color changes (blue=active, grey=inactive)</li>
+                <li><strong>Icon Changes:</strong> 🔊/🔇 for sounds, 🔔/🔕 for notifications</li>
+                <li><strong>Tooltips:</strong> Contextual help text in English</li>
+                <li><strong>Multi-language:</strong> Supports all 4 app languages</li>
+                <li><strong>Integrated:</strong> Works with all existing timer functionality</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Estado inicial
+        let soundsEnabled = localStorage.getItem('zen_sounds_enabled') === 'true' || 
+                           (localStorage.getItem('zen_sounds_enabled') === null ? true : false);
+        let notificationsEnabled = localStorage.getItem('zen_notifications_enabled') === 'true' || 
+                                  (localStorage.getItem('zen_notifications_enabled') === null ? true : false);
+        let timerRunning = true;
+        
+        // Inicializar localStorage si no existe
+        if (!localStorage.getItem('zen_sounds_enabled')) {
+            localStorage.setItem('zen_sounds_enabled', 'true');
+        }
+        if (!localStorage.getItem('zen_notifications_enabled')) {
+            localStorage.setItem('zen_notifications_enabled', 'true');
+        }
+        
+        // Actualizar UI inicial
+        updateUI();
+        
+        // Configurar eventos
+        document.getElementById('sounds-btn').addEventListener('click', toggleSounds);
+        document.getElementById('notifications-btn').addEventListener('click', toggleNotifications);
+        document.getElementById('timer-btn').addEventListener('click', toggleTimer);
+        
+        function toggleSounds() {
+            soundsEnabled = !soundsEnabled;
+            localStorage.setItem('zen_sounds_enabled', soundsEnabled.toString());
+            
+            logEvent(`Sounds ${soundsEnabled ? 'ENABLED' : 'DISABLED'}`);
+            
+            // Si el temporizador está corriendo y las notificaciones están habilitadas,
+            // simular reprogramación de notificaciones
+            if (timerRunning && notificationsEnabled) {
+                logEvent(`→ Notifications reprogrammed ${soundsEnabled ? 'WITH' : 'WITHOUT'} sound`);
+            }
+            
+            updateUI();
+        }
+        
+        function toggleNotifications() {
+            notificationsEnabled = !notificationsEnabled;
+            localStorage.setItem('zen_notifications_enabled', notificationsEnabled.toString());
+            
+            logEvent(`Notifications ${notificationsEnabled ? 'ENABLED' : 'DISABLED'}`);
+            
+            // Si el temporizador está corriendo
+            if (timerRunning) {
+                if (notificationsEnabled) {
+                    logEvent(`→ Notifications scheduled ${soundsEnabled ? 'WITH' : 'WITHOUT'} sound`);
+                } else {
+                    logEvent(`→ Notifications cancelled`);
+                }
+            }
+            
+            updateUI();
+        }
+        
+        function toggleTimer() {
+            timerRunning = !timerRunning;
+            
+            logEvent(`Timer ${timerRunning ? 'STARTED' : 'STOPPED'}`);
+            
+            // Si el temporizador se inicia y las notificaciones están habilitadas
+            if (timerRunning && notificationsEnabled) {
+                logEvent(`→ Notifications scheduled ${soundsEnabled ? 'WITH' : 'WITHOUT'} sound`);
+            }
+            // Si el temporizador se detiene y las notificaciones estaban habilitadas
+            else if (!timerRunning && notificationsEnabled) {
+                logEvent(`→ Notifications cancelled`);
+            }
+            
+            updateUI();
+        }
+        
+        function simulateTimerComplete() {
+            logEvent(`Timer completed!`);
+            
+            if (soundsEnabled) {
+                logEvent(`→ Sound played: ${ZEN_CONFIG?.SOUND_FILE || 'drop.wav'}`);
+            } else {
+                logEvent(`→ Sound suppressed (sounds disabled)`);
+            }
+            
+            if (notificationsEnabled) {
+                logEvent(`→ Notification triggered ${soundsEnabled ? 'WITH' : 'WITHOUT'} sound`);
+            }
+        }
+        
+        function simulateLanguageChange() {
+            logEvent(`Language changed to Spanish`);
+            
+            if (timerRunning && notificationsEnabled) {
+                logEvent(`→ Notifications reprogrammed ${soundsEnabled ? 'WITH' : 'WITHOUT'} sound (new language)`);
+            }
+        }
+        
+        function updateUI() {
+            // Actualizar botón de sonidos
+            const soundsBtn = document.getElementById('sounds-btn');
+            const soundsStatus = document.getElementById('sounds-status');
+            const soundsTooltip = document.getElementById('sounds-tooltip');
+            
+            if (soundsEnabled) {
+                soundsBtn.innerHTML = '🔊';
+                soundsBtn.style.background = '#1976d2'; // Primary color
+                soundsStatus.textContent = 'ENABLED';
+                soundsStatus.className = 'status status-active';
+                soundsTooltip.textContent = 'Disable Sounds';
+            } else {
+                soundsBtn.innerHTML = '🔇';
+                soundsBtn.style.background = '#9e9e9e'; // Grey color
+                soundsStatus.textContent = 'DISABLED';
+                soundsStatus.className = 'status status-inactive';
+                soundsTooltip.textContent = 'Enable Sounds';
+            }
+            
+            // Actualizar botón de notificaciones
+            const notificationsBtn = document.getElementById('notifications-btn');
+            const notificationsStatus = document.getElementById('notifications-status');
+            const notificationsTooltip = document.getElementById('notifications-tooltip');
+            
+            if (notificationsEnabled) {
+                notificationsBtn.innerHTML = '🔔';
+                notificationsBtn.style.background = '#1976d2'; // Primary color
+                notificationsStatus.textContent = 'ENABLED';
+                notificationsStatus.className = 'status status-active';
+                notificationsTooltip.textContent = 'Disable Notifications';
+            } else {
+                notificationsBtn.innerHTML = '🔕';
+                notificationsBtn.style.background = '#9e9e9e'; // Grey color
+                notificationsStatus.textContent = 'DISABLED';
+                notificationsStatus.className = 'status status-inactive';
+                notificationsTooltip.textContent = 'Enable Notifications';
+            }
+            
+            // Actualizar botón de temporizador
+            const timerBtn = document.getElementById('timer-btn');
+            const timerStatus = document.getElementById('timer-status');
+            
+            if (timerRunning) {
+                timerBtn.innerHTML = '⏸️';
+                timerBtn.style.background = '#4caf50'; // Green color
+                timerStatus.textContent = 'RUNNING';
+                timerStatus.className = 'status status-active';
+            } else {
+                timerBtn.innerHTML = '▶️';
+                timerBtn.style.background = '#f44336'; // Red color
+                timerStatus.textContent = 'STOPPED';
+                timerStatus.className = 'status status-inactive';
+            }
+        }
+        
+        function logEvent(message) {
+            const logContent = document.getElementById('log-content');
+            const timestamp = new Date().toLocaleTimeString();
+            logContent.innerHTML = `[${timestamp}] ${message}<br>` + logContent.innerHTML;
+        }
+        
+        function testLocalStorage() {
+            logEvent(`LocalStorage Test:`);
+            logEvent(`  zen_sounds_enabled: ${localStorage.getItem('zen_sounds_enabled')}`);
+            logEvent(`  zen_notifications_enabled: ${localStorage.getItem('zen_notifications_enabled')}`);
+        }
+        
+        // Log inicial
+        logEvent('System initialized');
+        logEvent(`Sounds: ${soundsEnabled ? 'ENABLED' : 'DISABLED'}`);
+        logEvent(`Notifications: ${notificationsEnabled ? 'ENABLED' : 'DISABLED'}`);
+        logEvent(`Timer: ${timerRunning ? 'RUNNING' : 'STOPPED'}`);
+        
+        // Configuración global simulada
+        const ZEN_CONFIG = {
+            SOUND_FILE: 'drop.wav',
+            NOTIFICATION_SOUND: 'drop.wav'
+        };
+    </script>
+</body>
+</html>

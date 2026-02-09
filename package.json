@@ -1,15 +1,17 @@
 {
-  "name": "quasar-project",
+  "name": "zendrop",
   "version": "0.0.1",
-  "description": "shop latam es un pagina de comercio electronico de compra de bienes de todo tipo",
-  "productName": "Shop latam",
+  "description": "Aplicación de respiración consciente para encontrar calma en tu día a día.",
+  "productName": "ZenDrop",
   "author": "Jhonatan Stiwar Gaitan Pabon <gaitan2266@hotmail.com>",
   "private": true,
   "scripts": {
     "test": "echo \"No test specified\" && exit 0",
     "dev": "quasar dev",
     "build": "quasar build",
-    "build:pwa": "quasar build -m pwa"
+    "build:pwa": "quasar build -m pwa",
+    "ionic:build": "npm run build",
+    "ionic:serve": "vite dev --host"
   },
   "devDependencies": {
     "@quasar/app-vite": "^1.0.0",
@@ -18,25 +20,26 @@
     "autoprefixer": "^10.4.2",
     "quasar-app-extension-auto-routing": "0.0.31",
     "standard": "^17.1.0",
-    "typescript": "^4.5.4"
+    "typescript": "^4.9.5"
   },
   "dependencies": {
-    "@fawmi/vue-google-maps": "^0.9.72",
-    "@firebase/app": "^0.7.28",
-    "@firebase/auth": "^0.20.5",
+    "@capacitor/android": "7.2.0",
+    "@capacitor/app": "7.0.1",
+    "@capacitor/cli": "7.2.0",
+    "@capacitor/core": "7.2.0",
+    "@capacitor/haptics": "7.0.1",
+    "@capacitor/keyboard": "7.0.1",
+    "@capacitor/local-notifications": "^7.0.4",
+    "@capacitor/status-bar": "7.0.1",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@modelcontextprotocol/server-github": "^2025.4.8",
     "@quasar/extras": "^1.0.0",
-    "axios": "^1.6.2",
-    "firebase": "^9.9.0",
-    "firebase-tools": "^13.19.0",
+    "@teolin/mcp-github": "^3.3.2",
     "npm-install-global": "^1.0.0",
-    "pinia": "^2.0.11",
     "quasar": "^2.6.0",
-    "underscore": "^1.13.4",
     "vue": "^3.0.0",
-    "vue-draggable-next": "^2.1.1",
-    "vue-router": "^4.0.0",
-    "vue3-draggable": "^2.0.9",
-    "vue3-google-map": "^0.13.2"
+    "vue-i18n": "^11.1.3",
+    "vue-router": "^4.0.0"
   },
   "eslintConfig": {
     "extends": "node_modules/standard/eslintrc.json"

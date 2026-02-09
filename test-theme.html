@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Theme Detection</title>
+    <style>
+        body {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .light { background: white; color: black; }
+        .dark { background: #121212; color: white; }
+        .info {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .warning { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <h1>Test de Detección de Tema del Sistema</h1>
+    
+    <div id="results">
+        <div class="info">
+            <h3>Información del Sistema:</h3>
+            <p id="system-info">Cargando...</p>
+        </div>
+        
+        <div class="info">
+            <h3>Prueba de Media Query:</h3>
+            <p id="media-query">Cargando...</p>
+        </div>
+        
+        <div class="info">
+            <h3>Instrucciones:</h3>
+            <p>1. Cambia el tema de tu sistema operativo (Windows: Configuración > Personalización > Colores)</p>
+            <p>2. Refresca esta página para ver los cambios</p>
+            <p>3. La aplicación ZenDrop seguirá el tema del sistema cuando esté en modo "sistema"</p>
+        </div>
+    </div>
+
+    <script>
+        function updateThemeInfo() {
+            const systemInfo = document.getElementById('system-info');
+            const mediaQuery = document.getElementById('media-query');
+            
+            // Detectar si el navegador soporta matchMedia
+            if (window.matchMedia) {
+                const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+                const lightModeMediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+                
+                systemInfo.innerHTML = `
+                    <strong>matchMedia soportado:</strong> Sí<br>
+                    <strong>Tema detectado:</strong> ${darkModeMediaQuery.matches ? 'Oscuro' : 'Claro'}<br>
+                    <strong>Media Query actual:</strong> ${darkModeMediaQuery.media}<br>
+                    <strong>Coincide con oscuro:</strong> ${darkModeMediaQuery.matches}<br>
+                    <strong>Coincide con claro:</strong> ${lightModeMediaQuery.matches}
+                `;
+                
+                mediaQuery.innerHTML = `
+                    <strong>Consulta activa:</strong> ${darkModeMediaQuery.media}<br>
+                    <strong>Resultado:</strong> ${darkModeMediaQuery.matches ? 'true (oscuro)' : 'false (claro)'}
+                `;
+                
+                // Aplicar tema a la página de prueba
+                if (darkModeMediaQuery.matches) {
+                    document.body.className = 'dark';
+                } else {
+                    document.body.className = 'light';
+                }
+                
+                // Escuchar cambios
+                darkModeMediaQuery.addEventListener('change', (e) => {
+                    alert(`¡El tema del sistema ha cambiado! Nuevo tema: ${e.matches ? 'Oscuro' : 'Claro'}`);
+                    updateThemeInfo();
+                });
+                
+            } else {
+                systemInfo.innerHTML = '<strong>matchMedia NO soportado:</strong> Tu navegador no soporta la detección de tema del sistema.';
+                mediaQuery.innerHTML = 'No disponible';
+            }
+        }
+        
+        // Ejecutar al cargar
+        updateThemeInfo();
+    </script>
+</body>
+</html>

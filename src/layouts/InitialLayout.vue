@@ -7,29 +7,9 @@
 </template>
 
 <script lang="ts">
-import { useRoute, useRouter } from "vue-router";
-import { FirebaseStore } from "src/stores/FirebaseStore";
-import { defineComponent, onBeforeMount } from "vue";
-
-import { ProtectionRoutesStore } from "src/stores/ProtectionRoutesStore";
+import { defineComponent } from "vue";
 
 export default defineComponent({
-  name: "InitialLayout",
-  mounted() {
-  },
-  created() {},
-  setup(props) {
-    onBeforeMount(() => {
-      store.IniciarFirebase();
-      rutas.ProtejerRutas();
-    });
-
-    const route = useRoute();
-    const router = useRouter();
-    const store = FirebaseStore();
-    const rutas = ProtectionRoutesStore();
-
-    return { route, router, store };
-  },
+  name: "InitialLayout"
 });
 </script>

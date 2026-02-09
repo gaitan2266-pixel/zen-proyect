@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Notifications Switch</title>
+    <style>
+        body {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .test-section {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .switch-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .enabled {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .disabled {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test: Notifications Switch Button</h1>
+    
+    <div class="instructions">
+        <h3>Functionality Test:</h3>
+        <p>This simulates the notifications switch button in ZenDrop.</p>
+        <p><strong>Expected behavior:</strong></p>
+        <ul>
+            <li>Button shows "Enable Notifications" when disabled</li>
+            <li>Button shows "Disable Notifications" when enabled</li>
+            <li>Icon changes between "notifications_off" and "notifications_active"</li>
+            <li>Button color changes (grey when disabled, primary color when enabled)</li>
+            <li>Tooltip shows appropriate text</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Switch Button Simulation</h2>
+        
+        <div class="switch-container">
+            <!-- Simulated Quasar Button -->
+            <div style="position: relative;">
+                <button id="notification-btn" 
+                        style="width: 50px; height: 50px; border-radius: 50%; border: none; background: #ccc; cursor: pointer; font-size: 24px;"
+                        title="Enable Notifications">
+                    🔕
+                </button>
+                <div id="btn-tooltip" style="position: absolute; bottom: -30px; left: 0; right: 0; text-align: center; font-size: 12px; color: #666;">
+                    Enable Notifications
+                </div>
+            </div>
+            
+            <!-- Alternative: HTML Switch -->
+            <div>
+                <label class="switch">
+                    <input type="checkbox" id="notification-switch">
+                    <span class="slider"></span>
+                </label>
+                <span id="switch-label">Enable Notifications</span>
+            </div>
+        </div>
+        
+        <div id="status" class="status disabled">
+            <span class="icon">🔕</span>
+            <strong>Status:</strong> Notifications are DISABLED
+        </div>
+        
+        <div class="instructions">
+            <h3>Implementation Details in ZenDrop:</h3>
+            <ul>
+                <li><strong>Storage:</strong> State saved in localStorage with key 'zen_notifications_enabled'</li>
+                <li><strong>Default:</strong> Notifications are enabled by default</li>
+                <li><strong>Timer Integration:</strong> When timer is running and notifications are disabled, existing notifications are cancelled</li>
+                <li><strong>Timer Integration:</strong> When timer is running and notifications are enabled, new notifications are scheduled</li>
+                <li><strong>User Feedback:</strong> Shows Quasar notification when toggled</li>
+                <li><strong>Internationalization:</strong> Supports all 4 languages (en, es, zh, hi)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test LocalStorage</h2>
+        <button onclick="testLocalStorage()">Test LocalStorage Read/Write</button>
+        <div id="storage-result" style="margin-top: 10px; padding: 10px; background: #f5f5f5; border-radius: 5px;"></div>
+    </div>
+
+    <script>
+        // Estado inicial
+        let notificationsEnabled = localStorage.getItem('zen_notifications_enabled');
+        if (notificationsEnabled === null) {
+            notificationsEnabled = 'true'; // Por defecto activadas
+            localStorage.setItem('zen_notifications_enabled', 'true');
+        }
+        
+        const isEnabled = notificationsEnabled === 'true';
+        
+        // Actualizar UI inicial
+        updateUI(isEnabled);
+        
+        // Configurar eventos
+        document.getElementById('notification-btn').addEventListener('click', toggleNotifications);
+        document.getElementById('notification-switch').addEventListener('change', function(e) {
+            toggleNotifications();
+        });
+        
+        function toggleNotifications() {
+            const current = localStorage.getItem('zen_notifications_enabled') === 'true';
+            const newState = !current;
+            
+            // Guardar en localStorage
+            localStorage.setItem('zen_notifications_enabled', newState.toString());
+            
+            // Actualizar UI
+            updateUI(newState);
+            
+            // Simular feedback (en la app real sería un Quasar notify)
+            alert(newState ? '✓ Notifications enabled' : '⚠ Notifications disabled');
+            
+            console.log(`Notifications ${newState ? 'enabled' : 'disabled'}`);
+            console.log(`LocalStorage value: ${localStorage.getItem('zen_notifications_enabled')}`);
+        }
+        
+        function updateUI(enabled) {
+            const btn = document.getElementById('notification-btn');
+            const tooltip = document.getElementById('btn-tooltip');
+            const switchEl = document.getElementById('notification-switch');
+            const switchLabel = document.getElementById('switch-label');
+            const status = document.getElementById('status');
+            
+            if (enabled) {
+                // Estado: Activado
+                btn.innerHTML = '🔔';
+                btn.style.background = '#1976d2'; // Primary color
+                btn.title = 'Disable Notifications';
+                tooltip.textContent = 'Disable Notifications';
+                
+                switchEl.checked = true;
+                switchLabel.textContent = 'Disable Notifications';
+                
+                status.className = 'status enabled';
+                status.innerHTML = '<span class="icon">🔔</span><strong>Status:</strong> Notifications are ENABLED';
+            } else {
+                // Estado: Desactivado
+                btn.innerHTML = '🔕';
+                btn.style.background = '#ccc'; // Grey color
+                btn.title = 'Enable Notifications';
+                tooltip.textContent = 'Enable Notifications';
+                
+                switchEl.checked = false;
+                switchLabel.textContent = 'Enable Notifications';
+                
+                status.className = 'status disabled';
+                status.innerHTML = '<span class="icon">🔕</span><strong>Status:</strong> Notifications are DISABLED';
+            }
+        }
+        
+        function testLocalStorage() {
+            const resultDiv = document.getElementById('storage-result');
+            const value = localStorage.getItem('zen_notifications_enabled');
+            resultDiv.innerHTML = `
+                <strong>Key:</strong> zen_notifications_enabled<br>
+                <strong>Value:</strong> ${value}<br>
+                <strong>Type:</strong> ${typeof value}<br>
+                <strong>Boolean:</strong> ${value === 'true'}<br>
+                <strong>Raw:</strong> ${JSON.stringify(localStorage)}
+            `;
+        }
+        
+        // Test inicial
+        testLocalStorage();
+    </script>
+</body>
+</html>
