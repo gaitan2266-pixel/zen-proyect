@@ -79,23 +79,27 @@ module.exports = configure(function (/* ctx */) {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#framework
     framework: {
-      /* config: {
-        dark: "auto",
-      }, */
-      config: {},
+      config: {
+        dark: 'auto', // Modo oscuro automático según sistema
+        notify: {
+          position: 'top',
+          timeout: 3000,
+          textColor: 'white',
+          actions: [{ icon: 'close', color: 'white' }]
+        }
+      },
 
-      // iconSet: 'material-icons', // Quasar icon set
-      // lang: 'en-US', // Quasar language pack
+      iconSet: 'material-icons',
+      lang: 'es', // Español por defecto
 
-      // For special cases outside of where the auto-import strategy can have an impact
-      // (like functional components as one of the examples),
-      // you can manually specify Quasar components/directives to be available everywhere:
-      //
-      // components: [],
-      // directives: [],
-
-      // Quasar plugins
-      plugins: ['Notify']
+      // Quasar plugins esenciales para todas las plataformas
+      plugins: [
+        'Notify',
+        'Dialog',
+        'Loading',
+        'LocalStorage',
+        'SessionStorage'
+      ]
     },
 
     // animations: 'all', // --- includes all animations
